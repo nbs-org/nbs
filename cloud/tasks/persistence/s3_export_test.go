@@ -132,6 +132,11 @@ func TestS3ExportAnonymousAccessRejectsIAMTokenProvider(t *testing.T) {
 }
 
 func TestS3ExportUploadHeadersAndStableRetries(t *testing.T) {
+	// Keep the signing region controlled by the test case.
+	t.Setenv("AWS_REGION", "")
+	t.Setenv("AWS_DEFAULT_REGION", "")
+	t.Setenv("AWS_SDK_LOAD_CONFIG", "0")
+
 	for _, region := range []string{"", "custom-region"} {
 		t.Run(
 			region,
